@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task List with Alerts</title>
+  
+  <style>
+  body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+input {
+  padding: 5px;
+  width: 200px;
+}
+
+button {
+  padding: 5px 10px;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+ul {
+  margin-top: 15px;
+  padding-left: 20px;
+}
+
+li {
+  margin: 5px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 250px;
+}
+
+.delete-btn {
+  margin-left: 10px;
+  padding: 3px 6px;
+  color: white;
+  background: red;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.alert {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  display: none;
+}
+
+.alert.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.alert.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+  </style>
+  
+</head>
+<body>
+  <h2>Task List</h2>
+  <input type="text" id="itemInput" placeholder="Enter a task...">
+  <button onclick="addItem()">Add Item</button>
+  
+  <div id="alertBox" class="alert"></div>
+
+  <ul id="itemList"></ul>
+
+  <script>
+    function showAlert(message, type) {
+      const alertBox = document.getElementById("alertBox");
+      alertBox.textContent = message;
+      alertBox.className = "alert " + type;
+      alertBox.style.display = "block";
+
+      setTimeout(() => {
+        alertBox.style.display = "none";
+      }, 3000);
+    }
+
+    function addItem() {
+      const input = document.getElementById("itemInput");
+      const text = input.value.trim();
+
+      if (text === "") {
+        showAlert("⚠️ Please enter some text", "error");
+        return;
+      }
+
+      const ul = document.getElementById("itemList");
+      const li = document.createElement("li");
+      li.textContent = text;
+
+    
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.className = "delete-btn";
+      deleteBtn.onclick = function() {
+        ul.removeChild(li);
+        showAlert("✅ Task deleted", "success");
+      };
+
+      li.appendChild(deleteBtn);
+      ul.appendChild(li);
+
+      input.value = ""; 
+      showAlert("✅ Task added", "success");
+    }
+
+    
+    document.getElementById("itemInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        addItem();
+      }
+    });
+  </script>
+</body>
+</html>
